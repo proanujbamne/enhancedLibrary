@@ -14,6 +14,7 @@ import {
   importData,
   getDatabaseStats
 } from './database';
+import CommunicationManager from './components/CommunicationManager';
 
 const StudyLibraryManagementSystem = () => {
   // Initialize database and load data
@@ -758,7 +759,16 @@ ORDER BY month DESC;`;
               >
                 SQL Schema
               </button>
-              {/* Timing settings nav removed (keep SQL only) */}
+              <button
+                onClick={() => setCurrentView('communication')}
+                className={`px-3 py-2 rounded-md text-sm font-medium ${
+                  currentView === 'communication'
+                    ? 'bg-blue-100 text-blue-700'
+                    : 'text-gray-500 hover:text-gray-700'
+                }`}
+              >
+                Communication
+              </button>
             </nav>
           </div>
         </div>
@@ -1228,7 +1238,10 @@ ORDER BY month DESC;`;
           </div>
         )}
 
-        {/* SQL Schema view removed */}
+        {/* Communication Manager View */}
+        {currentView === 'communication' && (
+          <CommunicationManager />
+        )}
       </main>
 
       {/* Add/Edit Student Modal */}
